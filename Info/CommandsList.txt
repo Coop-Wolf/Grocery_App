@@ -1,0 +1,7 @@
+# Commands List
+
+npm install
+  Installs all Node.js dependencies listed in package.json (Express and better-sqlite3). Run this once after cloning or pulling new dependencies.
+
+npm start
+  Starts the Kenzi's Groceries Express server on port 3000 (or the PORT environment variable) and prints the local and Wi-Fi network URLs.

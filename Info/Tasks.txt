@@ -1,0 +1,143 @@
+# Grocery App: Task List
+ 
+A self-hosted grocery web app with a grocery list, a pantry inventory, and a recipe book. It runs on a Linux home server and is used mainly on a phone over home Wi-Fi.
+ 
+## How to use this file
+ 
+- Work **one step at a time**. Do not build ahead.
+- Only touch files relevant to the current step. No unrelated refactors.
+- When a step is finished, stop and explain how to test it.
+- Tick the boxes as you go and **commit to git after every step**.
+- Keep chat replies short and don't repeat full code back in chat.
+ 
+## Suggested stack (use it unless something is clearly better)
+ 
+| Part | Default |
+|------|---------|
+| Backend | Node.js + Express |
+| Database | SQLite (`better-sqlite3`) |
+| Frontend | Vanilla HTML/CSS/JS, mobile-first, no build step |
+| Later | PWA (add to phone home screen) |
+ 
+If a better option exists, briefly explain what and why, then **wait for approval** before switching.
+ 
+## Constraints
+ 
+- Easy to self-host on Linux (ideally `npm install` then `npm start`)
+- No paid services, cloud accounts, or API keys
+- Simple, clean UI with large tap targets, easy for a non-technical user
+- Minimal dependencies; ask before adding any
+- Simple, commented code
+ 
+---
+ 
+## Step 0: Plan and confirm
+ 
+- [x] Propose the stack, folder structure, and database schema
+- [x] Flag any better alternatives to the suggested stack, with reasons
+- [x] **No code yet**
+ 
+**Done when:** the plan has been reviewed and approved.
+ 
+---
+ 
+## Step 1: Project setup
+ 
+- [x] Create the project folder and `package.json`, and install dependencies
+- [x] Set up the Express server
+- [x] Set up the SQLite file and create tables on startup
+- [x] Serve a basic "Hello" page from the frontend folder
+- [x] Add a `.gitignore` (include the database file)
+- [x] Make the first git commit
+ 
+**Done when:** `npm start` runs and the page loads in a browser, including from a phone on the same network.
+ 
+---
+ 
+## Step 2: Grocery list
+ 
+- [ ] API routes: get all, add, toggle checked, delete, clear checked
+- [ ] UI: input at the top, list below with checkboxes
+- [ ] Optional quantity field when adding an item
+- [ ] Checked items look crossed out and sort to the bottom
+- [ ] "Clear checked" button
+ 
+**Done when:** items can be added, checked, deleted, and cleared, and the list survives a server restart.
+ 
+---
+ 
+## Step 3: Pantry
+ 
+- [ ] API routes: get all, add, edit quantity, delete
+- [ ] UI: list of items with +/- quantity controls and an add form
+- [ ] Optional category per item
+- [ ] Optional low-stock threshold per item
+- [ ] "Add to list" button on low-stock items
+ 
+**Done when:** pantry changes persist, and the low-stock button adds the item to the grocery list.
+ 
+---
+ 
+## Step 4: Recipes (add and list)
+ 
+- [ ] API routes for recipes and their ingredients: get all, add, edit, delete
+- [ ] UI: tabs or sections for **Breakfast**, **Lunch**, and **Dinner**, showing names only
+- [ ] "Add Recipe" form: name, meal type, optional source link, notes
+- [ ] Ingredient rows in the form (name, quantity, unit) that can be added and removed
+ 
+**Done when:** a recipe with several ingredients can be saved and appears under the correct meal type.
+ 
+---
+ 
+## Step 5: Recipe popup and add to list
+ 
+- [ ] Tapping a recipe name opens a popup with the ingredient list and source link
+- [ ] Checkbox on each ingredient
+- [ ] "Add selected to grocery list" button
+- [ ] "Add all" button
+- [ ] Avoid duplicates: if an item is already on the list, bump the quantity or skip it
+- [ ] Popup closes cleanly after adding
+ 
+**Done when:** selected ingredients show up on the grocery list.
+ 
+---
+ 
+## Step 6: "You have this" flag
+ 
+- [ ] Match recipe ingredients against the pantry (case-insensitive, trimmed, simple plural handling)
+- [ ] Show a **"You have this"** badge on matches inside the popup
+- [ ] Matched items start **unchecked**, everything else starts **checked**
+- [ ] Either can be toggled by the user
+- [ ] Matches are **never blocked or hidden**, so the user can still add them if they want more
+ 
+**Done when:** a recipe with a pantry-matching ingredient shows the badge, and it can still be ticked and added.
+ 
+---
+ 
+## Step 7: Polish and PWA
+ 
+- [ ] Improve mobile layout, spacing, and button sizes
+- [ ] Friendly empty states (for example, "Nothing here yet")
+- [ ] Confirmation before deleting a recipe or pantry item
+- [ ] PWA manifest and icon so it can be added to the phone's home screen
+ 
+**Done when:** it feels comfortable to use one-handed in a store aisle.
+ 
+---
+ 
+## Step 8: Run it permanently on the server
+ 
+- [ ] Start automatically on boot (for example, a systemd service)
+- [ ] Pick a fixed port and a stable address on the home network
+- [ ] Set up a simple scheduled backup of the SQLite file
+ 
+**Done when:** the app is reachable after a server reboot, and a backup copy exists.
+ 
+---
+ 
+## Notes and decisions
+ 
+_Use this space to record any stack changes, schema changes, or decisions made along the way._
+ 
+-
+ 

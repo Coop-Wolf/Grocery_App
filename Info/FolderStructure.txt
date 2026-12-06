@@ -1,0 +1,10 @@
+Grocery_App/
+├── package.json          # Dependencies & npm start script
+├── server.js             # Express app, API routes, binds to 0.0.0.0
+├── db.js                 # SQLite connection & table initialization
+├── data/
+│   └── grocery.db        # Auto-created SQLite database file
+└── public/               # Static frontend served by Express
+    ├── index.html        # Mobile-first UI shell (tabs: List, Pantry, Recipes)
+    ├── style.css         # Clean, touch-friendly styles
+    └── app.js            # Frontend state, fetch calls, DOM updates

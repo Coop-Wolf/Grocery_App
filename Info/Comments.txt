@@ -1,0 +1,22 @@
+# Source Files & Descriptions
+
+package.json
+  Project manifest defining the app name, dependencies (express, better-sqlite3), and the `npm start` script.
+
+db.js
+  Initializes the SQLite database in `data/grocery.db` and creates the `grocery_items`, `pantry_items`, `recipes`, and `recipe_ingredients` tables on startup.
+
+server.js
+  Express backend server bound to `0.0.0.0` (so devices on local Wi-Fi can connect). Serves static files from `public/` and provides `/api/health`.
+
+public/index.html
+  Main mobile-first HTML page for Kenzi's Groceries.
+
+public/style.css
+  Base mobile-first styles for the app UI.
+
+public/app.js
+  Frontend JavaScript; currently checks `/api/health` on load to confirm server and database connectivity.
+
+.gitignore
+  Prevents `node_modules/`, the `data/` folder, SQLite database files, and OS clutter from being committed to git.
