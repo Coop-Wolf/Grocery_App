@@ -227,6 +227,44 @@ button {
   background: #fee2e2;
 }
 
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.btn-edit {
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.05rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-edit:hover,
+.btn-edit:active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.grocery-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .empty-state {
   text-align: center;
   color: #6b7280;

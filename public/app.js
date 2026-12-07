@@ -39,6 +39,8 @@ tabButtons.forEach((btn) => {
   });
 });
 
+let editingGroceryId = null;
+
 // Fetch all grocery items from the backend and render them
 async function loadGroceryList() {
   const res = await fetch('/api/grocery');
@@ -60,6 +62,12 @@ function renderGroceryList(items) {
   for (const item of items) {
     const li = document.createElement('li');
     li.className = item.checked ? 'grocery-item checked' : 'grocery-item';
+
+    if (editingGroceryId === item.id) {
+      li.appendChild(createGroceryEditForm(item));
+      listEl.appendChild(li);
+      continue;
+    }
 
     // Label wraps checkbox + text so tapping anywhere on the item toggles it
     const label = document.createElement('label');
@@ -89,6 +97,19 @@ function renderGroceryList(items) {
     label.appendChild(checkbox);
     label.appendChild(textWrap);
 
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'btn-edit';
+    editBtn.setAttribute('aria-label', `Edit ${item.name}`);
+    editBtn.textContent = '✎';
+    editBtn.addEventListener('click', () => {
+      editingGroceryId = item.id;
+      renderGroceryList(items);
+    });
+
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className = 'btn-delete';
@@ -96,10 +117,81 @@ function renderGroceryList(items) {
     deleteBtn.textContent = '×';
     deleteBtn.addEventListener('click', () => deleteItem(item.id));
 
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+
     li.appendChild(label);
-    li.appendChild(deleteBtn);
+    li.appendChild(actions);
     listEl.appendChild(li);
   }
+}
+
+// Build an inline edit form for a grocery item
+function createGroceryEditForm(item) {
+  const editForm = document.createElement('form');
+  editForm.className = 'grocery-edit-form';
+
+  const row = document.createElement('div');
+  row.className = 'input-row';
+
+  const editName = document.createElement('input');
+  editName.type = 'text';
+  editName.value = item.name;
+  editName.required = true;
+  editName.setAttribute('aria-label', 'Edit item name');
+
+  const editQty = document.createElement('input');
+  editQty.type = 'text';
+  editQty.className = 'qty-input';
+  editQty.value = item.quantity || '';
+  editQty.placeholder = 'Qty';
+  editQty.setAttribute('aria-label', 'Edit quantity');
+
+  row.appendChild(editName);
+  row.appendChild(editQty);
+
+  const btnRow = document.createElement('div');
+  btnRow.className = 'edit-actions';
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn-secondary';
+  cancelBtn.textContent = 'Cancel';
+  cancelBtn.addEventListener('click', () => {
+    editingGroceryId = null;
+    loadGroceryList();
+  });
+
+  const saveBtn = document.createElement('button');
+  saveBtn.type = 'submit';
+  saveBtn.className = 'btn-primary';
+  saveBtn.textContent = 'Save';
+
+  btnRow.appendChild(cancelBtn);
+  btnRow.appendChild(saveBtn);
+
+  editForm.appendChild(row);
+  editForm.appendChild(btnRow);
+
+  editForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = editName.value.trim();
+    const quantity = editQty.value.trim();
+    if (!name) return;
+
+    await fetch(`/api/grocery/${item.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, quantity }),
+    });
+
+    editingGroceryId = null;
+    await loadGroceryList();
+  });
+
+  // Focus the name input after rendering
+  setTimeout(() => editName.focus(), 0);
+  return editForm;
 }
 
 // Add a new item to the grocery list

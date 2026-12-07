@@ -55,7 +55,7 @@ app.delete('/api/grocery/checked', (req, res) => {
   res.json({ deleted: result.changes });
 });
 
-// Toggle checked state on a grocery item
+// Update a grocery item (checked state, name, and/or quantity)
 app.patch('/api/grocery/:id', (req, res) => {
   const id = Number(req.params.id);
   const existing = db.prepare('SELECT * FROM grocery_items WHERE id = ?').get(id);
@@ -64,13 +64,28 @@ app.patch('/api/grocery/:id', (req, res) => {
     return res.status(404).json({ error: 'Item not found.' });
   }
 
-  // Use explicit checked value if provided, otherwise toggle
+  let name = existing.name;
+  if (req.body?.name !== undefined) {
+    name = String(req.body.name).trim();
+    if (!name) {
+      return res.status(400).json({ error: 'Item name cannot be empty.' });
+    }
+  }
+
+  const quantity =
+    req.body?.quantity !== undefined ? String(req.body.quantity).trim() : existing.quantity;
+
   const nextChecked =
     typeof req.body?.checked === 'boolean'
       ? req.body.checked ? 1 : 0
-      : existing.checked ? 0 : 1;
+      : existing.checked;
 
-  db.prepare('UPDATE grocery_items SET checked = ? WHERE id = ?').run(nextChecked, id);
+  db.prepare('UPDATE grocery_items SET name = ?, quantity = ?, checked = ? WHERE id = ?').run(
+    name,
+    quantity,
+    nextChecked,
+    id
+  );
 
   const updated = db.prepare('SELECT * FROM grocery_items WHERE id = ?').get(id);
   res.json(updated);
