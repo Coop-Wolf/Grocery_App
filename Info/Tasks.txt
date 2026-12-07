@@ -56,11 +56,11 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 2: Grocery list
  
-- [ ] API routes: get all, add, toggle checked, delete, clear checked
-- [ ] UI: input at the top, list below with checkboxes
-- [ ] Optional quantity field when adding an item
-- [ ] Checked items look crossed out and sort to the bottom
-- [ ] "Clear checked" button
+- [x] API routes: get all, add, toggle checked, delete, clear checked
+- [x] UI: input at the top, list below with checkboxes
+- [x] Optional quantity field when adding an item
+- [x] Checked items look crossed out and sort to the bottom
+- [x] "Clear checked" button
  
 **Done when:** items can be added, checked, deleted, and cleared, and the list survives a server restart.
  
@@ -68,11 +68,11 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 3: Pantry
  
-- [ ] API routes: get all, add, edit quantity, delete
-- [ ] UI: list of items with +/- quantity controls and an add form
-- [ ] Optional category per item
-- [ ] Optional low-stock threshold per item
-- [ ] "Add to list" button on low-stock items
+- [x] API routes: get all, add, edit quantity, delete
+- [x] UI: list of items with +/- quantity controls and an add form
+- [x] Optional category per item
+- [x] Optional low-stock threshold per item
+- [x] "Add to list" button on low-stock items
  
 **Done when:** pantry changes persist, and the low-stock button adds the item to the grocery list.
  

@@ -7,10 +7,112 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
+  <header class="app-header">
     <h1>Kenzi's Groceries</h1>
-    <p>Hello! Your self-hosted grocery app is up and running.</p>
-    <p id="status" class="status">Checking server...</p>
+    <nav class="tab-bar" aria-label="Main sections">
+      <button type="button" class="tab-btn active" data-tab="grocery">Grocery List</button>
+      <button type="button" class="tab-btn" data-tab="pantry">Pantry</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Grocery List Section -->
+    <section id="grocery-section">
+      <!-- Add Grocery Item Form -->
+      <form id="grocery-form" class="add-form" autocomplete="off">
+        <div class="input-row">
+          <input
+            id="item-name"
+            type="text"
+            placeholder="Add an item (e.g. Milk)"
+            aria-label="Item name"
+            required
+          >
+          <input
+            id="item-qty"
+            type="text"
+            placeholder="Qty"
+            aria-label="Quantity (optional)"
+            class="qty-input"
+          >
+        </div>
+        <button type="submit" class="btn-primary">Add to List</button>
+      </form>
+
+      <!-- List Header & Clear Checked Action -->
+      <div class="list-toolbar">
+        <span id="list-count" class="list-count">0 items</span>
+        <button id="clear-checked-btn" type="button" class="btn-secondary" hidden>
+          Clear checked
+        </button>
+      </div>
+
+      <!-- Grocery Items List -->
+      <ul id="grocery-list" class="item-list" aria-live="polite"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>
+        Your grocery list is empty. Add something above!
+      </p>
+    </section>
+
+    <!-- Pantry Section -->
+    <section id="pantry-section" hidden>
+      <form id="pantry-form" class="add-form" autocomplete="off">
+        <div class="input-row">
+          <input
+            id="pantry-name"
+            type="text"
+            placeholder="Pantry item (e.g. Black Beans)"
+            aria-label="Pantry item name"
+            required
+          >
+          <input
+            id="pantry-qty"
+            type="number"
+            min="0"
+            step="any"
+            value="1"
+            placeholder="Qty"
+            aria-label="Quantity"
+            class="qty-input"
+          >
+        </div>
+        <div class="input-row">
+          <input
+            id="pantry-unit"
+            type="text"
+            placeholder="Unit (optional)"
+            aria-label="Unit (optional)"
+          >
+          <input
+            id="pantry-category"
+            type="text"
+            placeholder="Category (optional)"
+            aria-label="Category (optional)"
+          >
+          <input
+            id="pantry-low"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="Low at"
+            aria-label="Low-stock threshold (optional)"
+            class="qty-input"
+          >
+        </div>
+        <button type="submit" class="btn-primary">Add to Pantry</button>
+      </form>
+
+      <div class="list-toolbar">
+        <span id="pantry-count" class="list-count">0 items</span>
+      </div>
+
+      <ul id="pantry-list" class="item-list" aria-live="polite"></ul>
+
+      <p id="pantry-empty" class="empty-state" hidden>
+        Your pantry is empty. Add what you have at home above!
+      </p>
+    </section>
   </main>
 
   <script src="app.js"></script>

@@ -7,16 +7,16 @@ db.js
   Initializes the SQLite database in `data/grocery.db` and creates the `grocery_items`, `pantry_items`, `recipes`, and `recipe_ingredients` tables on startup.
 
 server.js
-  Express backend server bound to `0.0.0.0` (so devices on local Wi-Fi can connect). Serves static files from `public/` and provides `/api/health`.
+  Express backend server bound to `0.0.0.0` (so devices on local Wi-Fi can connect). Serves static files from `public/`, provides `/api/health`, `/api/grocery` CRUD routes, and `/api/pantry` CRUD routes.
 
 public/index.html
-  Main mobile-first HTML page for Kenzi's Groceries.
+  Main mobile-first HTML page for Kenzi's Groceries with tab navigation, grocery list view, and pantry view.
 
 public/style.css
-  Base mobile-first styles for the app UI.
+  Mobile-first styles with touch-friendly tap targets, tab bar, crossed-out checked items, and pantry cards with low-stock badges.
 
 public/app.js
-  Frontend JavaScript; currently checks `/api/health` on load to confirm server and database connectivity.
+  Frontend JavaScript handling tab switching, grocery list actions (`/api/grocery`), and pantry inventory + low-stock add-to-list (`/api/pantry`).
 
 .gitignore
   Prevents `node_modules/`, the `data/` folder, SQLite database files, and OS clutter from being committed to git.
