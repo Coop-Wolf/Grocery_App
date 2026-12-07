@@ -1,2 +1,1 @@
-On Grocery List tab, I would like for the ability to edit an item. for example if i misspell it for only have a quantity of 1 but actually need 2. I would to be able to easily edit it without have to remove it alltogether and add the corrected version.
-
+A refresh on any tab always goes to grocery list tab after the refresh. can we make to where it refreshes to the tabs its alreasy on?

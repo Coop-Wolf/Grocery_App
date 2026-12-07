@@ -5,3 +5,12 @@ npm install
 
 npm start
   Starts the Kenzi's Groceries Express server on port 3000 (or the PORT environment variable) and prints the local and Wi-Fi network URLs.
+
+sudo systemctl enable --now kenzis-groceries
+  Enables the systemd service to start on boot and starts it immediately on the Linux server (see Info/LinuxInstall.txt).
+
+sudo systemctl restart kenzis-groceries
+  Restarts the app service after pulling code updates.
+
+journalctl -u kenzis-groceries -f
+  Streams live server logs from the systemd service.

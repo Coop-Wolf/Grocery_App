@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#15803d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Kenzi's Groceries</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +18,7 @@
     <nav class="tab-bar" aria-label="Main sections">
       <button type="button" class="tab-btn active" data-tab="grocery">Grocery List</button>
       <button type="button" class="tab-btn" data-tab="pantry">Pantry</button>
+      <button type="button" class="tab-btn" data-tab="recipes">Recipes</button>
     </nav>
   </header>
 
@@ -39,19 +46,24 @@
         <button type="submit" class="btn-primary">Add to List</button>
       </form>
 
-      <!-- List Header & Clear Checked Action -->
+      <!-- List Header & Checked Item Actions -->
       <div class="list-toolbar">
         <span id="list-count" class="list-count">0 items</span>
-        <button id="clear-checked-btn" type="button" class="btn-secondary" hidden>
-          Clear checked
-        </button>
+        <div class="toolbar-actions">
+          <button id="move-to-pantry-btn" type="button" class="btn-pantry-move" hidden>
+            Bought → Pantry
+          </button>
+          <button id="clear-checked-btn" type="button" class="btn-secondary" hidden>
+            Clear checked
+          </button>
+        </div>
       </div>
 
       <!-- Grocery Items List -->
       <ul id="grocery-list" class="item-list" aria-live="polite"></ul>
 
       <p id="empty-state" class="empty-state" hidden>
-        Your grocery list is empty. Add something above!
+        Nothing on the list yet. Add what you need above!
       </p>
     </section>
 
@@ -110,10 +122,90 @@
       <ul id="pantry-list" class="item-list" aria-live="polite"></ul>
 
       <p id="pantry-empty" class="empty-state" hidden>
-        Your pantry is empty. Add what you have at home above!
+        Nothing in the pantry yet. Add what you have at home above!
+      </p>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes-section" hidden>
+      <div class="recipes-header">
+        <button id="toggle-recipe-form-btn" type="button" class="btn-primary">
+          + Add Recipe
+        </button>
+      </div>
+
+      <form id="recipe-form" class="add-form recipe-form" autocomplete="off" hidden>
+        <h2 id="recipe-form-title" class="form-title">Add Recipe</h2>
+        <div class="input-row">
+          <input
+            id="recipe-name"
+            type="text"
+            placeholder="Recipe name (e.g. Chicken Pot Pie)"
+            aria-label="Recipe name"
+            required
+          >
+          <select id="recipe-meal-type" aria-label="Meal type">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner" selected>Dinner</option>
+          </select>
+        </div>
+        <input
+          id="recipe-source"
+          type="url"
+          placeholder="Source link (optional)"
+          aria-label="Source link (optional)"
+        >
+        <textarea
+          id="recipe-notes"
+          rows="2"
+          placeholder="Notes (optional)"
+          aria-label="Notes (optional)"
+        ></textarea>
+
+        <div class="ingredients-header">
+          <span>Ingredients</span>
+          <button id="add-ingredient-btn" type="button" class="btn-secondary">
+            + Add Ingredient
+          </button>
+        </div>
+        <div id="ingredient-rows" class="ingredient-rows"></div>
+
+        <div class="edit-actions">
+          <button id="cancel-recipe-btn" type="button" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Recipe</button>
+        </div>
+      </form>
+
+      <div id="recipes-by-meal" class="recipes-by-meal"></div>
+
+      <p id="recipes-empty" class="empty-state" hidden>
+        No recipes saved yet. Tap "+ Add Recipe" to add one!
       </p>
     </section>
   </main>
+
+  <!-- Recipe Popup Modal -->
+  <div id="recipe-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-recipe-title" class="modal-title"></h2>
+        <button id="close-modal-btn" type="button" class="btn-delete" aria-label="Close popup">×</button>
+      </div>
+      <a id="modal-source-link" class="modal-source" target="_blank" rel="noopener noreferrer" hidden>
+        View source recipe ↗
+      </a>
+      <p id="modal-notes" class="modal-notes" hidden></p>
+
+      <ul id="modal-ingredients" class="modal-ingredients"></ul>
+      <p id="modal-no-ingredients" class="empty-state" hidden>No ingredients listed.</p>
+
+      <div class="modal-actions">
+        <button id="add-selected-btn" type="button" class="btn-primary">Add selected to grocery list</button>
+        <button id="add-all-btn" type="button" class="btn-secondary">Add all</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

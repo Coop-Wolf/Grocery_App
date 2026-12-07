@@ -1,0 +1,97 @@
+# Running Kenzi's Groceries Permanently on a Linux Server
+
+## 1. Prerequisites (Node.js & Build Tools)
+`better-sqlite3` may compile a native addon during `npm install`, so install Node.js (v20+ recommended) and standard build tools:
+
+  sudo apt update
+  sudo apt install -y nodejs npm build-essential python3
+
+Verify Node and npm:
+  node -v
+  npm -v
+
+---
+
+## 2. Install the App
+Copy or clone the project folder to your server (for example, `/opt/kenzis-groceries` or `~/Grocery_App`), then install dependencies:
+
+  cd ~/Grocery_App
+  npm install
+
+Quick test run:
+  npm start
+
+Press Ctrl+C to stop it once you confirm it prints the Local and Network URLs.
+
+---
+
+## 3. Set a Stable Address (Static IP) on Your Home Network
+So your wife's phone bookmark/home-screen icon always works, give the server a fixed local IP:
+
+Option A (Recommended - Easiest): Router DHCP Reservation
+  1. Find your server's MAC address and current IP:
+       ip addr
+  2. Log into your home router's admin page (usually 192.168.1.1 or 192.168.0.1).
+  3. Find "DHCP Reservation" / "Static Lease" and assign a fixed IP (for example, 192.168.1.50) to your server's MAC address.
+
+Option B: Static IP on Ubuntu/Debian (Netplan)
+  Edit `/etc/netplan/00-installer-config.yaml` (filename may vary) and apply with:
+    sudo netplan apply
+
+---
+
+## 4. Open the Firewall Port (if UFW is enabled)
+By default the app uses port 3000:
+
+  sudo ufw status
+  sudo ufw allow 3000/tcp
+
+---
+
+## 5. Start Automatically on Boot (systemd Service)
+Create a service file:
+
+  sudo nano /etc/systemd/system/kenzis-groceries.service
+
+Paste the following (replace `YOUR_USERNAME` and `/home/YOUR_USERNAME/Grocery_App` with your actual Linux username and project path):
+
+  [Unit]
+  Description=Kenzi's Groceries Web App
+  After=network.target
+
+  [Service]
+  Type=simple
+  User=YOUR_USERNAME
+  WorkingDirectory=/home/YOUR_USERNAME/Grocery_App
+  ExecStart=/usr/bin/node server.js
+  Environment=PORT=3000
+  Restart=on-failure
+  RestartSec=5
+
+  [Install]
+  WantedBy=multi-user.target
+
+*(Tip: run `which node` to verify if Node is at `/usr/bin/node` or `/usr/local/bin/node` and match `ExecStart` to it.)*
+
+Enable and start the service:
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now kenzis-groceries
+
+---
+
+## 6. Useful Service & Log Commands
+Check status:
+  sudo systemctl status kenzis-groceries
+
+View live logs:
+  journalctl -u kenzis-groceries -f
+
+Restart after pulling updates:
+  cd ~/Grocery_App
+  git pull
+  npm install
+  sudo systemctl restart kenzis-groceries
+
+Stop or disable:
+  sudo systemctl stop kenzis-groceries
+  sudo systemctl disable kenzis-groceries

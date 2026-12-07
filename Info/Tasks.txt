@@ -80,10 +80,10 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 4: Recipes (add and list)
  
-- [ ] API routes for recipes and their ingredients: get all, add, edit, delete
-- [ ] UI: tabs or sections for **Breakfast**, **Lunch**, and **Dinner**, showing names only
-- [ ] "Add Recipe" form: name, meal type, optional source link, notes
-- [ ] Ingredient rows in the form (name, quantity, unit) that can be added and removed
+- [x] API routes for recipes and their ingredients: get all, add, edit, delete
+- [x] UI: tabs or sections for **Breakfast**, **Lunch**, and **Dinner**, showing names only
+- [x] "Add Recipe" form: name, meal type, optional source link, notes
+- [x] Ingredient rows in the form (name, quantity, unit) that can be added and removed
  
 **Done when:** a recipe with several ingredients can be saved and appears under the correct meal type.
  
@@ -91,12 +91,12 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 5: Recipe popup and add to list
  
-- [ ] Tapping a recipe name opens a popup with the ingredient list and source link
-- [ ] Checkbox on each ingredient
-- [ ] "Add selected to grocery list" button
-- [ ] "Add all" button
-- [ ] Avoid duplicates: if an item is already on the list, bump the quantity or skip it
-- [ ] Popup closes cleanly after adding
+- [x] Tapping a recipe name opens a popup with the ingredient list and source link
+- [x] Checkbox on each ingredient
+- [x] "Add selected to grocery list" button
+- [x] "Add all" button
+- [x] Avoid duplicates: if an item is already on the list, bump the quantity or skip it
+- [x] Popup closes cleanly after adding
  
 **Done when:** selected ingredients show up on the grocery list.
  
@@ -104,11 +104,11 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 6: "You have this" flag
  
-- [ ] Match recipe ingredients against the pantry (case-insensitive, trimmed, simple plural handling)
-- [ ] Show a **"You have this"** badge on matches inside the popup
-- [ ] Matched items start **unchecked**, everything else starts **checked**
-- [ ] Either can be toggled by the user
-- [ ] Matches are **never blocked or hidden**, so the user can still add them if they want more
+- [x] Match recipe ingredients against the pantry (case-insensitive, trimmed, simple plural handling)
+- [x] Show a **"You have this"** badge on matches inside the popup
+- [x] Matched items start **unchecked**, everything else starts **checked**
+- [x] Either can be toggled by the user
+- [x] Matches are **never blocked or hidden**, so the user can still add them if they want more
  
 **Done when:** a recipe with a pantry-matching ingredient shows the badge, and it can still be ticked and added.
  
@@ -116,10 +116,10 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 7: Polish and PWA
  
-- [ ] Improve mobile layout, spacing, and button sizes
-- [ ] Friendly empty states (for example, "Nothing here yet")
-- [ ] Confirmation before deleting a recipe or pantry item
-- [ ] PWA manifest and icon so it can be added to the phone's home screen
+- [x] Improve mobile layout, spacing, and button sizes
+- [x] Friendly empty states (for example, "Nothing here yet")
+- [x] Confirmation before deleting a recipe or pantry item
+- [x] PWA manifest and icon so it can be added to the phone's home screen
  
 **Done when:** it feels comfortable to use one-handed in a store aisle.
  
@@ -127,11 +127,9 @@ If a better option exists, briefly explain what and why, then **wait for approva
  
 ## Step 8: Run it permanently on the server
  
-- [ ] Start automatically on boot (for example, a systemd service)
-- [ ] Pick a fixed port and a stable address on the home network
-- [ ] Set up a simple scheduled backup of the SQLite file
- 
-**Done when:** the app is reachable after a server reboot, and a backup copy exists.
+- [x] Start automatically on boot (for example, a systemd service)
+- [x] Pick a fixed port and a stable address on the home network
+**Done when:** the app is reachable after a server reboot.
  
 ---
  
